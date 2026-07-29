@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>King Burger | Hamburgueria em Uruçuca, BA</title>
+<meta name="description" content="King Burger — hamburgueria em Uruçuca, BA. Nota 5,0 no Google. Sabor de verdade, sem enrolação.">
+<link rel="canonical" href="https://sitepersonalizado.github.io/king-burger/">
+<meta property="og:title" content="King Burger — Uruçuca, BA">
+<meta property="og:description" content="Comida boa, atendimento rápido. King Burger em Uruçuca.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FastFoodRestaurant",
+  "name": "King Burger",
+  "servesCuisine": "Hamburgueria",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "R. Rui Barbosa",
+    "addressLocality": "Uruçuca",
+    "addressRegion": "BA",
+    "postalCode": "45680-000",
+    "addressCountry": "BR"
+  },
+  "aggregateRating": {
+    "@type": "AggregateRating",
+    "ratingValue": "5.0",
+    "reviewCount": "2"
+  },
+  "url": "https://sitepersonalizado.github.io/king-burger/"
+}
+</script>
+<style>
+:root{
+  --bg:#0d0a08; --bg2:#171210; --gold:#e8b24a; --ember:#ff6b35;
+  --ink:#f5efe8; --muted:#a89a8c; --line:rgba(255,255,255,.09);
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--ink);font-family:'Inter',sans-serif;overflow-x:hidden;cursor:none;}
+.display{font-family:'Oswald',sans-serif;text-transform:uppercase;letter-spacing:.01em;}
+::selection{background:var(--ember);color:#000;}
+
+#preloader{position:fixed;inset:0;background:#000;z-index:9999;display:flex;align-items:center;justify-content:center;transition:opacity .6s,visibility .6s;}
+#preloader.done{opacity:0;visibility:hidden;}
+#preloader .pl-text{font-family:'Oswald';font-size:clamp(2rem,6vw,3.6rem);color:var(--gold);letter-spacing:.08em;opacity:0;animation:plIn 1s ease forwards .2s;text-transform:uppercase;}
+@keyframes plIn{to{opacity:1;}}
+#preloader .bar{position:absolute;bottom:36%;left:50%;transform:translateX(-50%);width:160px;height:2px;background:var(--line);overflow:hidden;}
+#preloader .bar span{display:block;height:100%;width:0;background:var(--ember);animation:plBar 1.4s ease forwards;}
+@keyframes plBar{to{width:100%;}}
+
+#cdot,#cring{position:fixed;top:0;left:0;pointer-events:none;z-index:9998;border-radius:50%;transform:translate(-50%,-50%);}
+#cdot{width:6px;height:6px;background:var(--gold);}
+#cring{width:34px;height:34px;border:1px solid rgba(232,178,74,.5);transition:width .2s,height .2s,border-color .2s;}
+@media(max-width:860px){#cdot,#cring{display:none;} body{cursor:auto;}}
+
+.motif{position:fixed;top:0;left:0;width:110px;height:110px;pointer-events:none;z-index:5;opacity:.15;transition:transform 1s cubic-bezier(.16,1,.3,1);}
+.motif svg{width:100%;height:100%;fill:var(--gold);}
+
+header{position:fixed;top:0;left:0;width:100%;z-index:100;padding:22px 6vw;display:flex;justify-content:space-between;align-items:center;transition:background .3s,padding .3s;}
+header.scrolled{background:rgba(13,10,8,.88);backdrop-filter:blur(10px);padding:14px 6vw;border-bottom:1px solid var(--line);}
+.logo{font-family:'Oswald';font-size:1.4rem;letter-spacing:.04em;}
+.logo span{color:var(--gold);}
+nav a{color:var(--ink);text-decoration:none;margin-left:2rem;font-size:.82rem;font-weight:600;text-transform:uppercase;letter-spacing:.07em;opacity:.8;}
+nav a:hover{opacity:1;color:var(--gold);}
+.nav-cta{display:none;}
+@media(max-width:760px){nav a:not(.nav-cta){display:none;} .nav-cta{display:inline-block;background:var(--gold);color:#000;padding:.5rem 1rem;border-radius:100px;font-size:.75rem;font-weight:700;}}
+
+.hero{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;padding:0 6vw 4.5rem;overflow:hidden;}
+.hero-photo{position:absolute;inset:0;z-index:0;background-image:url('hero.png');background-size:cover;background-position:center 60%;filter:brightness(.5) saturate(1.05) blur(7px);transform:scale(1.14);transition:transform 2s cubic-bezier(.16,1,.3,1), filter 2s ease;}
+.hero.arrived .hero-photo{filter:brightness(1) saturate(1.05) blur(0);transform:scale(1);}
+.hero-scrim{position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(13,10,8,.15) 0%,rgba(13,10,8,.4) 45%,rgba(13,10,8,.94) 92%),linear-gradient(90deg,rgba(13,10,8,.65),transparent 55%);}
+.cloud-veil{position:absolute;inset:-15% -15%;z-index:6;pointer-events:none;
+  background:
+    radial-gradient(ellipse at 18% 28%, rgba(13,10,8,.96), transparent 55%),
+    radial-gradient(ellipse at 72% 12%, rgba(23,18,16,.94), transparent 50%),
+    radial-gradient(ellipse at 48% 62%, rgba(13,10,8,.96), transparent 58%),
+    radial-gradient(ellipse at 88% 68%, rgba(23,18,16,.92), transparent 55%);
+  opacity:1; transform:scale(1.3) translateY(-4%); filter:blur(0px);
+  transition:opacity 1.7s cubic-bezier(.16,1,.3,1), transform 1.9s cubic-bezier(.16,1,.3,1), filter 1.7s ease;
+}
+.cloud-veil.lift{opacity:0; transform:scale(1.6) translateY(-16%); filter:blur(34px);}
+.particle-canvas{position:absolute;inset:0;z-index:2;pointer-events:none;filter:drop-shadow(0 0 6px rgba(232,178,74,.4));}
+.light-rays{position:absolute;inset:-30% -20%;z-index:2;pointer-events:none;mix-blend-mode:screen;opacity:.55;
+  background:conic-gradient(from 0deg at 70% 30%, transparent 0deg, rgba(232,178,74,.14) 6deg, transparent 16deg, transparent 210deg, rgba(255,107,53,.1) 222deg, transparent 236deg, transparent 360deg);
+  animation:rayspin 42s linear infinite;}
+@keyframes rayspin{to{transform:rotate(360deg);}}
+.hero-tag{font-size:.78rem;letter-spacing:.32em;text-transform:uppercase;color:var(--gold);margin-bottom:1.1rem;position:relative;z-index:3;}
+.hero h1{font-size:clamp(2.8rem,9vw,7rem);line-height:.96;position:relative;z-index:3;}
+.hero h1 .line{display:block;overflow:hidden;}
+.hero h1 .line span{display:inline-block;transform:translateY(110%);animation:riseUp .9s cubic-bezier(.16,1,.3,1) forwards;}
+.hero h1 .line:nth-child(2) span{animation-delay:.12s;color:var(--gold);}
+@keyframes riseUp{to{transform:translateY(0);}}
+.hero-sub{max-width:480px;margin-top:1.4rem;color:var(--muted);font-size:1.02rem;position:relative;z-index:3;}
+.hero-ctas{display:flex;gap:1rem;margin-top:2.2rem;position:relative;z-index:3;flex-wrap:wrap;}
+.btn{display:inline-flex;align-items:center;gap:.5rem;padding:1rem 1.8rem;border-radius:6px;font-weight:700;font-size:.88rem;text-decoration:none;text-transform:uppercase;letter-spacing:.04em;}
+.btn-primary{background:var(--gold);color:#1a1208;}
+.btn-outline{border:1px solid var(--line);color:var(--ink);}
+.btn.magnet{transition:transform .25s ease;}
+.scroll-cue{position:absolute;bottom:2rem;left:6vw;font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);z-index:3;display:flex;align-items:center;gap:.6rem;}
+.scroll-cue::after{content:"";width:1px;height:32px;background:linear-gradient(var(--gold),transparent);animation:scdown 1.6s ease infinite;}
+@keyframes scdown{0%{transform:scaleY(0);transform-origin:top;}50%{transform:scaleY(1);transform-origin:top;}50.01%{transform-origin:bottom;}100%{transform:scaleY(0);transform-origin:bottom;}}
+
+.marquee-wrap{background:var(--gold);color:#1a1208;padding:.85rem 0;overflow:hidden;white-space:nowrap;position:relative;z-index:3;transform:rotate(-1deg);margin:-1.2rem 0;}
+.marquee{display:inline-block;animation:mq 22s linear infinite;font-family:'Oswald';font-size:1.05rem;letter-spacing:.03em;text-transform:uppercase;}
+.marquee span{margin:0 1.2rem;}
+@keyframes mq{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+
+section{padding:9rem 6vw;position:relative;}
+.reveal{opacity:0;transform:translateY(40px);transition:opacity .9s cubic-bezier(.16,1,.3,1),transform .9s cubic-bezier(.16,1,.3,1);}
+.reveal.in{opacity:1;transform:translateY(0);}
+.kicker{font-size:.76rem;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);margin-bottom:1rem;}
+h2{font-family:'Oswald';text-transform:uppercase;font-size:clamp(2rem,5.5vw,3.8rem);line-height:1;}
+
+.sobre{background:var(--bg2);}
+.sobre-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:4rem;align-items:center;margin-top:3rem;}
+@media(max-width:860px){.sobre-grid{grid-template-columns:1fr;}}
+.sobre p{color:var(--muted);margin-top:1.4rem;line-height:1.75;font-size:1.05rem;max-width:48ch;}
+.stat-cards{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem;}
+.stat-card{border:1px solid var(--line);border-radius:10px;padding:1.8rem;background:linear-gradient(160deg,rgba(255,255,255,.03),transparent);}
+.stat-card .num{font-family:'Oswald';font-size:2.8rem;color:var(--gold);}
+.stat-card .lbl{font-size:.76rem;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin-top:.3rem;}
+
+.cardapio{background:var(--bg);}
+.card-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.6rem;margin-top:3rem;}
+@media(max-width:860px){.card-grid{grid-template-columns:1fr;}}
+.photo-card{position:relative;border-radius:14px;overflow:hidden;aspect-ratio:4/5;border:1px solid var(--line);cursor:pointer;}
+.photo-card img{width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.16,1,.3,1),filter .6s;display:block;}
+.photo-card:hover img{transform:scale(1.06);filter:brightness(1.05);}
+.photo-card .pc-label{position:absolute;left:0;right:0;bottom:0;padding:1.4rem;background:linear-gradient(0deg,rgba(0,0,0,.85),transparent);}
+.photo-card .pc-label h3{font-family:'Oswald';text-transform:uppercase;font-size:1.3rem;}
+.photo-card .pc-label p{color:var(--muted);font-size:.85rem;margin-top:.2rem;}
+
+.depoimentos{background:var(--bg2);}
+.dep-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1.4rem;margin-top:3rem;}
+@media(max-width:860px){.dep-grid{grid-template-columns:1fr;}}
+.dep-card{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:2rem;}
+.dep-stars{color:var(--gold);letter-spacing:.15em;margin-bottom:1rem;}
+.dep-card p{color:var(--ink);font-size:.98rem;line-height:1.6;}
+.dep-card .who{margin-top:1.2rem;color:var(--muted);font-size:.82rem;text-transform:uppercase;letter-spacing:.06em;}
+
+.local{background:var(--bg);}
+.local-grid{display:grid;grid-template-columns:1fr 1fr;gap:3rem;margin-top:3rem;align-items:start;}
+@media(max-width:860px){.local-grid{grid-template-columns:1fr;}}
+.local iframe{width:100%;height:320px;border:0;border-radius:14px;filter:grayscale(1) invert(.92) contrast(.9);}
+.local-info p{color:var(--muted);margin:.5rem 0;font-size:1rem;}
+.local-info b{color:var(--ink);}
+
+.cta-final{background:#000;text-align:center;position:relative;overflow:hidden;padding:10rem 6vw;}
+.cta-final .particle-canvas{opacity:.55;}
+.blob{position:absolute;border-radius:50%;filter:blur(90px);opacity:.32;}
+.blob.b1{width:400px;height:400px;background:var(--ember);top:-100px;left:-100px;animation:float1 9s ease-in-out infinite;}
+.blob.b2{width:300px;height:300px;background:var(--gold);bottom:-80px;right:-60px;animation:float1 11s ease-in-out infinite reverse;}
+@keyframes float1{0%,100%{transform:translateY(0) translateX(0);}50%{transform:translateY(30px) translateX(20px);}}
+.cta-final h2{position:relative;z-index:2;font-size:clamp(2.2rem,7vw,5rem);}
+.cta-final p{position:relative;z-index:2;color:var(--muted);max-width:460px;margin:1.4rem auto 2.2rem;}
+.cta-final .btn{position:relative;z-index:2;}
+
+.whatsapp-float{position:fixed;bottom:1.8rem;right:1.8rem;width:60px;height:60px;background:var(--gold);border-radius:50%;display:flex;align-items:center;justify-content:center;z-index:200;box-shadow:0 8px 30px rgba(232,178,74,.35);animation:pulse 2.4s ease-in-out infinite;text-decoration:none;}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(232,178,74,.4);}50%{box-shadow:0 0 0 14px rgba(232,178,74,0);}}
+.whatsapp-float svg{width:26px;height:26px;fill:#1a1208;}
+
+footer{padding:3rem 6vw;text-align:center;color:var(--muted);font-size:.85rem;border-top:1px solid var(--line);}
+
+[data-expand]{cursor:pointer;position:relative;}
+.stat-card[data-expand]::after{content:"+";position:absolute;top:1.1rem;right:1.3rem;width:26px;height:26px;border:1px solid var(--line);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.9rem;color:var(--gold);transition:transform .35s ease,background .35s ease;pointer-events:none;}
+.stat-card[data-expand]:hover::after{transform:rotate(90deg);background:rgba(232,178,74,.14);}
+.dep-card[data-expand]::after{content:"+";position:absolute;top:1.1rem;right:1.3rem;width:26px;height:26px;border:1px solid var(--line);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.9rem;color:var(--gold);transition:transform .35s ease,background .35s ease;pointer-events:none;}
+.dep-card{position:relative;}
+.dep-card[data-expand]:hover::after{transform:rotate(90deg);background:rgba(232,178,74,.14);}
+
+.modal-overlay{position:fixed;inset:0;z-index:500;background:rgba(0,0,0,.8);opacity:0;visibility:hidden;display:flex;align-items:center;justify-content:center;padding:2rem;transition:opacity .5s ease,visibility .5s ease,backdrop-filter .5s ease;}
+.modal-overlay.open{opacity:1;visibility:visible;backdrop-filter:blur(10px);}
+.modal-box{background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:2.6rem;max-width:520px;width:100%;position:relative;transform:scale(.35);opacity:0;transition:transform .6s cubic-bezier(.34,1.56,.64,1),opacity .4s ease;}
+.modal-overlay.open .modal-box{transform:scale(1);opacity:1;}
+.modal-box.has-img{padding:0;overflow:hidden;max-width:560px;}
+.modal-box.has-img img{width:100%;display:block;max-height:60vh;object-fit:cover;}
+.modal-box.has-img .modal-text{padding:2rem;}
+.modal-close{position:absolute;top:.9rem;right:1.1rem;background:rgba(0,0,0,.4);border:0;color:#fff;font-size:1.7rem;cursor:pointer;line-height:1;width:36px;height:36px;border-radius:50%;z-index:2;}
+.modal-close:hover{color:var(--gold);}
+.modal-kicker{font-size:.72rem;letter-spacing:.25em;text-transform:uppercase;color:var(--gold);margin-bottom:.9rem;}
+.modal-box h3{font-family:'Oswald';text-transform:uppercase;font-size:1.7rem;margin-bottom:1rem;}
+.modal-box p{color:var(--muted);line-height:1.7;font-size:1rem;}
+
+@media(prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important;}
+  .reveal{opacity:1;transform:none;}
+  #cdot,#cring,.motif{display:none;}
+  .light-rays{display:none;}
+  .cloud-veil{display:none;}
+  .hero-photo{filter:none!important;transform:none!important;}
+  body{cursor:auto;}
+}
+</style>
+</head>
+<body>
+
+<div id="preloader"><div class="pl-text">KING BURGER</div><div class="bar"><span></span></div></div>
+<div id="cdot"></div><div id="cring"></div>
+
+<div class="motif" id="motif"><svg viewBox="0 0 24 24"><path d="M4 10a8 8 0 0 1 16 0z"/><rect x="3" y="11" width="18" height="2.4" rx="1.2"/><path d="M3 15h18a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></div>
+
+<header id="header">
+  <div class="logo">KING<span>BURGER</span></div>
+  <nav>
+    <a href="#sobre">Sobre</a>
+    <a href="#cardapio">Cardápio</a>
+    <a href="#avaliacoes">Avaliações</a>
+    <a href="#local">Local</a>
+    <a class="nav-cta" href="https://www.google.com/maps/place/King+Burger/@-14.5920118,-39.2818678,15z" target="_blank">Ver no Maps</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="hero-photo" id="heroPhoto"></div>
+  <div class="hero-scrim"></div>
+  <canvas class="particle-canvas" id="heroParticles"></canvas>
+  <div class="light-rays"></div>
+  <div class="cloud-veil" id="cloudVeil"></div>
+  <div class="hero-tag">Uruçuca · BA</div>
+  <h1 class="display">
+    <span class="line"><span>SABOR DE</span></span>
+    <span class="line"><span>VERDADE.</span></span>
+  </h1>
+  <p class="hero-sub">King Burger é a hamburgueria de Uruçuca pra quem quer comida boa e atendimento rápido, sem enrolação. Nota 5,0 no Google.</p>
+  <div class="hero-ctas">
+    <a class="btn btn-primary magnet" href="https://www.google.com/maps/place/King+Burger/@-14.5920118,-39.2818678,15z" target="_blank">Ver no Google Maps</a>
+    <a class="btn btn-outline magnet" href="#local">Como chegar</a>
+  </div>
+  <div class="scroll-cue">Role a página</div>
+</section>
+
+<div class="marquee-wrap"><div class="marquee">
+  <span>★ HAMBÚRGUER ARTESANAL</span><span>★ ATENDIMENTO RÁPIDO</span><span>★ NOTA 5,0 NO GOOGLE</span><span>★ URUÇUCA, BA</span>
+  <span>★ HAMBÚRGUER ARTESANAL</span><span>★ ATENDIMENTO RÁPIDO</span><span>★ NOTA 5,0 NO GOOGLE</span><span>★ URUÇUCA, BA</span>
+</div></div>
+
+<section class="sobre" id="sobre">
+  <div class="reveal">
+    <div class="kicker">Sobre a King Burger</div>
+    <h2 class="display">Comida boa,<br>sem enrolação.</h2>
+  </div>
+  <div class="sobre-grid">
+    <p class="reveal">A King Burger fica na R. Rui Barbosa, em Uruçuca, e já conquistou nota máxima de quem já passou por lá: comida boa e atendimento rápido são a marca da casa. Um espaço simples e direto ao ponto — do jeito que hambúrguer bom tem que ser.</p>
+    <div class="stat-cards reveal">
+      <div class="stat-card" data-expand data-expand-title="Nota 5,0 no Google" data-expand-body="Avaliação real dos clientes no Google Maps — sem enfeite, direto de quem já provou."><div class="num" data-count="5.0">0</div><div class="lbl">Nota no Google</div></div>
+      <div class="stat-card" data-expand data-expand-title="2 avaliações reais" data-expand-body="Ainda são poucas, mas as duas vieram com nota máxima — confira o que os clientes disseram na seção de avaliações."><div class="num" data-count="2">0</div><div class="lbl">Avaliações reais</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="cardapio" id="cardapio">
+  <div class="reveal">
+    <div class="kicker">Direto da chapa</div>
+    <h2 class="display">O que sai<br>da cozinha.</h2>
+  </div>
+  <div class="card-grid">
+    <div class="photo-card reveal" data-expand data-expand-title="Hambúrguer artesanal" data-expand-body="Carne suculenta, queijo derretido na medida certa, montado na hora — o tipo de hambúrguer que já sai fumegando da chapa direto pro seu prato." data-expand-img="produto.png">
+      <img src="produto.png" alt="Hambúrguer artesanal King Burger com queijo derretido" loading="lazy">
+      <div class="pc-label"><h3>Hambúrguer da Casa</h3><p>Montado na hora, sem pressa</p></div>
+    </div>
+    <div class="photo-card reveal" data-expand data-expand-title="Na chapa" data-expand-body="Cada hambúrguer é prensado e grelhado na hora, no ponto certo — é isso que garante o sabor que já rendeu nota 5,0 pra King Burger." data-expand-img="detalhe.png">
+      <img src="detalhe.png" alt="Preparo do hambúrguer na chapa quente" loading="lazy">
+      <div class="pc-label"><h3>Feito na Hora</h3><p>Chapa quente, sabor de verdade</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="depoimentos" id="avaliacoes">
+  <div class="reveal">
+    <div class="kicker">Quem já provou</div>
+    <h2 class="display">Avaliações reais<br>no Google.</h2>
+  </div>
+  <div class="dep-grid">
+    <div class="dep-card reveal" data-expand data-expand-title="Luis Dopudin" data-expand-body="&quot;Comida boa atendimento rápido só falto espaço na lanchonete.&quot; — Avaliação verificada no perfil da King Burger no Google Maps."><div class="dep-stars">★★★★★</div><p>"Comida boa atendimento rápido só falto espaço na lanchonete."</p><div class="who">Luis Dopudin — Google</div></div>
+    <div class="dep-card reveal" data-expand data-expand-title="Juliette Clara Silvah" data-expand-body="&quot;Comida: 5 Serviço: 5&quot; — Avaliação verificada no perfil da King Burger no Google Maps (Local Guide)."><div class="dep-stars">★★★★★</div><p>"Comida: 5 · Serviço: 5"</p><div class="who">Juliette Clara Silvah — Google</div></div>
+  </div>
+</section>
+
+<section class="local" id="local">
+  <div class="reveal">
+    <div class="kicker">Onde encontrar</div>
+    <h2 class="display">Uruçuca, BA.</h2>
+  </div>
+  <div class="local-grid">
+    <iframe class="reveal" src="https://www.google.com/maps?q=King+Burger+Uru%C3%A7uca+BA&output=embed" loading="lazy"></iframe>
+    <div class="local-info reveal">
+      <p><b>Endereço:</b> R. Rui Barbosa — Uruçuca, BA, 45680-000</p>
+      <p><b>Avaliação:</b> 5,0 ★ (2 avaliações no Google)</p>
+      <p><b>Contato:</b> em atualização — encontre e siga a King Burger pelo Google Maps.</p>
+    </div>
+  </div>
+</section>
+
+<section class="cta-final">
+  <div class="blob b1"></div><div class="blob b2"></div>
+  <canvas class="particle-canvas" id="ctaParticles"></canvas>
+  <h2 class="display reveal">Bateu a fome?</h2>
+  <p class="reveal">Encontre a King Burger no Google Maps e venha provar.</p>
+  <a class="btn btn-primary magnet reveal" href="https://www.google.com/maps/place/King+Burger/@-14.5920118,-39.2818678,15z" target="_blank">Ver no Google Maps</a>
+</section>
+
+<a class="whatsapp-float" href="https://www.google.com/maps/place/King+Burger/@-14.5920118,-39.2818678,15z" target="_blank" aria-label="Google Maps"><svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg></a>
+
+<footer>King Burger — Uruçuca, BA · Site desenvolvido por sitePersonalizado</footer>
+
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal-box" id="modalBox">
+    <button class="modal-close" aria-label="Fechar">&times;</button>
+    <div id="modalImgWrap"></div>
+    <div class="modal-text">
+      <div class="modal-kicker">Saiba mais</div>
+      <h3 id="modalTitle"></h3>
+      <p id="modalBody"></p>
+    </div>
+  </div>
+</div>
+
+<script>
+const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+window.addEventListener('load',()=>{
+  setTimeout(()=>{
+    document.getElementById('preloader').classList.add('done');
+    const heroEl=document.querySelector('.hero');
+    const veil=document.getElementById('cloudVeil');
+    requestAnimationFrame(()=>{
+      heroEl.classList.add('arrived');
+      if(veil) veil.classList.add('lift');
+    });
+  },900);
+});
+
+if(!reduced){
+  const dot=document.getElementById('cdot'), ring=document.getElementById('cring');
+  let mx=0,my=0,rx=0,ry=0;
+  window.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;dot.style.left=mx+'px';dot.style.top=my+'px';});
+  function loop(){rx+=(mx-rx)*.15;ry+=(my-ry)*.15;ring.style.left=rx+'px';ring.style.top=ry+'px';requestAnimationFrame(loop);}
+  loop();
+  document.querySelectorAll('a,button').forEach(el=>{
+    el.addEventListener('mouseenter',()=>{ring.style.width='54px';ring.style.height='54px';ring.style.borderColor='#e8b24a';});
+    el.addEventListener('mouseleave',()=>{ring.style.width='34px';ring.style.height='34px';ring.style.borderColor='rgba(232,178,74,.5)';});
+  });
+}
+
+const header=document.getElementById('header');
+window.addEventListener('scroll',()=>{
+  header.classList.toggle('scrolled', window.scrollY>40);
+  updateMotif();
+});
+
+const motif=document.getElementById('motif');
+const waypoints={sobre:[85,25,10,1],cardapio:[6,55,-14,1.3],avaliacoes:[88,70,16,1],local:[10,85,0,.8],'cta-final':[50,50,20,1.6]};
+function updateMotif(){
+  if(reduced) return;
+  const vh=window.innerHeight;
+  let current=null;
+  Object.keys(waypoints).forEach(id=>{
+    const el=document.getElementById(id);
+    if(!el) return;
+    const r=el.getBoundingClientRect();
+    if(r.top < vh*0.6 && r.bottom > vh*0.3) current=id;
+  });
+  if(current){
+    const [x,y,rot,sc]=waypoints[current];
+    motif.style.transform=`translate(${x}vw,${y}vh) rotate(${rot}deg) scale(${sc})`;
+  }
+}
+
+const io=new IntersectionObserver((entries)=>{
+  entries.forEach(en=>{ if(en.isIntersecting) en.target.classList.add('in'); });
+},{threshold:.15});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+const counted=new Set();
+const cio=new IntersectionObserver((entries)=>{
+  entries.forEach(en=>{
+    if(en.isIntersecting && !counted.has(en.target)){
+      counted.add(en.target);
+      const target=parseFloat(en.target.dataset.count);
+      const isFloat = target % 1 !== 0;
+      let cur=0; const dur=1200; const start=performance.now();
+      function step(t){
+        const p=Math.min((t-start)/dur,1);
+        cur = target*p;
+        en.target.textContent = isFloat ? cur.toFixed(1) : Math.floor(cur);
+        if(p<1) requestAnimationFrame(step); else en.target.textContent = isFloat ? target.toFixed(1) : target;
+      }
+      requestAnimationFrame(step);
+    }
+  });
+},{threshold:.5});
+document.querySelectorAll('[data-count]').forEach(el=>cio.observe(el));
+
+// Cinematic particle-cloud object (canvas, no external images) — leve: sem shadowBlur, pausa fora da tela
+function initParticleCloud(canvasId, drawShape, opts){
+  const canvas=document.getElementById(canvasId);
+  if(!canvas) return;
+  const ctx=canvas.getContext('2d');
+  let W,H,DPR;
+  function resize(){
+    const rect=canvas.parentElement.getBoundingClientRect();
+    DPR=Math.min(window.devicePixelRatio||1,1.5);
+    W=rect.width; H=rect.height;
+    canvas.width=W*DPR; canvas.height=H*DPR;
+    ctx.setTransform(DPR,0,0,DPR,0,0);
+  }
+  resize();
+  window.addEventListener('resize',resize);
+
+  const maskSize=200;
+  const off=document.createElement('canvas');
+  off.width=maskSize; off.height=maskSize;
+  const octx=off.getContext('2d');
+  octx.fillStyle='#fff'; octx.strokeStyle='#fff';
+  drawShape(octx,maskSize);
+  const imgData=octx.getImageData(0,0,maskSize,maskSize).data;
+
+  const points=[];
+  const stride=opts.stride||3.2;
+  for(let y=0;y<maskSize;y+=stride){
+    for(let x=0;x<maskSize;x+=stride){
+      const idx=(Math.round(y)*maskSize+Math.round(x))*4+3;
+      if(imgData[idx]>120){
+        points.push({
+          tx:(x-maskSize/2), ty:(y-maskSize/2),
+          x:(Math.random()-0.5)*(opts.spread||700),
+          y:(Math.random()-0.5)*(opts.spread||700),
+          r:Math.random()*1.7+0.7,
+          phase:Math.random()*Math.PI*2,
+          speed:0.4+Math.random()*0.6
+        });
+      }
+    }
+  }
+
+  let angle=0, t=0, raf=null, running=false;
+  function draw(animated){
+    ctx.clearRect(0,0,W,H);
+    const cx=W*opts.cx, cy=H*opts.cy, scale=opts.scale;
+    ctx.fillStyle=opts.color; ctx.globalAlpha=opts.alpha;
+    points.forEach(p=>{
+      let px,py;
+      if(animated){
+        const rx=p.tx*Math.cos(angle)-p.ty*Math.sin(angle);
+        const ry=p.tx*Math.sin(angle)+p.ty*Math.cos(angle);
+        p.x += (rx-p.x)*0.05; p.y += (ry-p.y)*0.05;
+        const jx=Math.sin(t*p.speed+p.phase)*1.6, jy=Math.cos(t*p.speed+p.phase)*1.6;
+        px=cx+(p.x+jx)*scale; py=cy+(p.y+jy)*scale;
+      } else { px=cx+p.tx*scale; py=cy+p.ty*scale; }
+      ctx.beginPath(); ctx.arc(px,py,p.r*scale,0,Math.PI*2); ctx.fill();
+    });
+    ctx.globalAlpha=1;
+  }
+  function frame(){ t+=0.008; angle+=0.0009; draw(true); raf=requestAnimationFrame(frame); }
+  function start(){ if(!running){ running=true; raf=requestAnimationFrame(frame); } }
+  function stop(){ running=false; if(raf) cancelAnimationFrame(raf); raf=null; }
+
+  if(reduced){ draw(false); }
+  else {
+    new IntersectionObserver(entries=>{
+      entries.forEach(en=>{ en.isIntersecting ? start() : stop(); });
+    },{threshold:0}).observe(canvas.parentElement);
+  }
+}
+
+function drawFlame(ctx,size){
+  const cx=size/2, cy=size/2;
+  ctx.save(); ctx.translate(cx,cy);
+  ctx.beginPath();
+  ctx.moveTo(0,-70);
+  ctx.bezierCurveTo(30,-40,20,-5,38,10);
+  ctx.bezierCurveTo(50,25,40,55,0,72);
+  ctx.bezierCurveTo(-40,55,-50,25,-38,10);
+  ctx.bezierCurveTo(-20,-5,-30,-40,0,-70);
+  ctx.closePath(); ctx.fill();
+  ctx.restore();
+}
+
+initParticleCloud('heroParticles', drawFlame, {cx:.78,cy:.28,scale:1.1,color:'#e8b24a',alpha:.5,spread:650});
+initParticleCloud('ctaParticles', drawFlame, {cx:.5,cy:.5,scale:1.1,color:'#e8b24a',alpha:.4,spread:600});
+
+document.querySelectorAll('.magnet').forEach(btn=>{
+  btn.addEventListener('mousemove',e=>{
+    const r=btn.getBoundingClientRect();
+    const x=e.clientX-r.left-r.width/2, y=e.clientY-r.top-r.height/2;
+    btn.style.transform=`translate(${x*0.25}px,${y*0.5}px)`;
+  });
+  btn.addEventListener('mouseleave',()=>{btn.style.transform='translate(0,0)';});
+});
+
+(function(){
+  const overlay=document.getElementById('modalOverlay');
+  const box=document.getElementById('modalBox');
+  const titleEl=document.getElementById('modalTitle');
+  const bodyEl=document.getElementById('modalBody');
+  const imgWrap=document.getElementById('modalImgWrap');
+  function openModal(el){
+    titleEl.textContent=el.dataset.expandTitle||'';
+    bodyEl.textContent=el.dataset.expandBody||'';
+    const img=el.dataset.expandImg;
+    if(img){
+      imgWrap.innerHTML='<img src="'+img+'" alt="">';
+      box.classList.add('has-img');
+    } else {
+      imgWrap.innerHTML='';
+      box.classList.remove('has-img');
+    }
+    const r=el.getBoundingClientRect();
+    const ox=((r.left+r.width/2)/window.innerWidth*100).toFixed(1);
+    const oy=((r.top+r.height/2)/window.innerHeight*100).toFixed(1);
+    box.style.transformOrigin=ox+'% '+oy+'%';
+    overlay.classList.add('open');
+  }
+  function closeModal(){ overlay.classList.remove('open'); }
+  document.querySelectorAll('[data-expand]').forEach(el=>{
+    el.addEventListener('click',()=>openModal(el));
+  });
+  overlay.addEventListener('click',e=>{ if(e.target===overlay) closeModal(); });
+  overlay.querySelector('.modal-close').addEventListener('click',closeModal);
+  document.addEventListener('keydown',e=>{ if(e.key==='Escape') closeModal(); });
+})();
+</script>
+</body>
+</html>
